@@ -1,0 +1,15 @@
+$space: 1em;
+
+.filter {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.reset {
+  padding-left: 0;
+}
+
+.reset-button {
+  padding: 0 10px 0 8px;
+}

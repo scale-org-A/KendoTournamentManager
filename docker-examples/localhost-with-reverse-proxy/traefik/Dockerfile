@@ -1,0 +1,16 @@
+FROM traefik:v2.11.31
+
+ARG email
+ARG timezone
+
+#Set timezone.
+ENV TZ=${timezone}
+RUN ln -snf /usr/share/zoneinfo/"$TZ" /etc/localtime && echo "$TZ" > /etc/timezone && \
+	mkdir -p /config
+
+#Copy configuration
+COPY traefik.yml /traefik.yml
+
+# Replace email
+RUN sed -i "s|CUSTOM_EMAIL|${email}|g" /traefik.yml
+

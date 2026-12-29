@@ -1,0 +1,30 @@
+ul {
+  list-style-type: none;
+}
+
+.team-card {
+  background-color: var(--floating-background);
+  border: 3px solid var(--component-color);
+  min-width: 200px;
+}
+
+.team-card-title {
+  font-weight: bold;
+  color: var(--component-color);
+}
+
+.team-card.minify {
+  padding: 1rem;
+}
+
+.team-card.minify mat-card-header {
+  padding: 0;
+}
+
+.group .team-card.minify {
+  border: none;
+}
+
+.team-card.locked {
+  background-color: var(--disabled-floating-color);
+}

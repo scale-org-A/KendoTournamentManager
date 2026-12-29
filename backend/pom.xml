@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.softwaremagico</groupId>
+    <artifactId>kendo-tournament-backend</artifactId>
+    <version>3.8.1</version>
+    <name>Kendo Tournament Manager</name>
+    <description>Parent POM for the Kendo Tournament Manager backend: domain, persistence, PDF generation and REST API.</description>
+    <packaging>pom</packaging>
+
+    <organization>
+        <name>Softwaremagico</name>
+        <url>https://github.com/softwaremagico/KendoTournamentManager</url>
+    </organization>
+
+
+    <modules>
+        <module>kendo-tournament-logger</module>
+        <module>kendo-tournament-persistence</module>
+        <module>kendo-tournament-core</module>
+        <module>kendo-tournament-pdf</module>
+        <module>kendo-tournament-rest</module>
+        <module>kendo-tournament-coverage</module>
+        <module>kendo-tournament-e2e</module>
+    </modules>
+
+    <scm>
+        <connection>scm:git:ssh://git@github.com/softwaremagico/KendoTournamentManager.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/softwaremagico/KendoTournamentManager.git</developerConnection>
+        <url>https://github.com/softwaremagico/KendoTournamentManager.git</url>
+        <tag>kendo-tournament-2.0.0</tag>
+    </scm>
+
+    <issueManagement>
+        <system>Github</system>
+        <url>https://github.com/softwaremagico/KendoTournamentManager/issues</url>
+    </issueManagement>
+
+    <ciManagement>
+        <system>Travis</system>
+        <url>https://travis-ci.org/softwaremagico/KendoTournamentManager</url>
+    </ciManagement>
+
+    <developers>
+        <developer>
+            <id>jhortelano</id>
+            <name>Jorge Hortelano</name>
+            <email>softwaremagico@gmail.com</email>
+            <roles>
+                <role>Project-Administrator</role>
+                <role>Developer</role>
+            </roles>
+        </developer>
+    </developers>
+
+    <licenses>
+        <license>
+            <name>GNU GPL v3</name>
+            <url>http://www.gnu.org/licenses/gpl-3.0.html</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.2</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>softwaremagico</name>
+            <url>https://maven.pkg.github.com/softwaremagico/KendoTournamentManager</url>
+        </repository>
+    </distributionManagement>
+
+
+    <properties>
+        <main.basedir>${project.basedir}</main.basedir>
+        <java.version>25</java.version>
+        <maven-scm-provider-gitexe.version>2.2.1</maven-scm-provider-gitexe.version>
+        <maven-scm-api.version>1.11.2</maven-scm-api.version>
+        <project.scm.id>git</project.scm.id>
+        <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
+        <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+        <!-- Surefire 3.6.x replaced the TestNG provider with the JUnit Platform
+             provider, which cannot read TestNG suite XML files. This project
+             drives its tests through src/test/resources/testng.xml, so the
+             3.5.x line is the last compatible one. -->
+        <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+        <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+        <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
+        <maven-sources.version>3.4.0</maven-sources.version>
+        <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+        <maven-deploy.version>0.12.0</maven-deploy.version>
+        <checkstyle.version>3.6.0</checkstyle.version>
+        <checkstyle.core.version>14.4.0</checkstyle.core.version>
+        <spotbugs.version>4.10.5.0</spotbugs.version>
+        <org.testng.version>7.12.0</org.testng.version>
+        <selenium.version>4.52.0</selenium.version>
+        <springdoc-openapi.version>3.2.0</springdoc-openapi.version>
+        <license-maven-plugin.version>2.8.0</license-maven-plugin.version>
+        <modelmapper.version>3.2.8</modelmapper.version>
+        <jakarta.interceptor.version>2.2.0</jakarta.interceptor.version>
+        <jjwt.version>0.13.0</jjwt.version>
+        <openpdf.version>3.0.5</openpdf.version>
+        <!-- mysql.version removed: using Spring Boot BOM 9.7.0 (fixes CVE-2023-22102, CVE-2024-21272) -->
+        <ehcache.version>3.12.0</ehcache.version>
+        <jakarta.xml.bind-api.version>4.0.5</jakarta.xml.bind-api.version>
+        <jaxb-runtime.version>4.0.9</jaxb-runtime.version>
+        <javassist.version>3.33.0-GA</javassist.version>
+        <qr-code.version>0.6.0</qr-code.version>
+        <apache-batik.version>1.20</apache-batik.version>
+        <pitest-maven.version>1.30.2</pitest-maven.version>
+        <jacoco.version>0.8.16</jacoco.version>
+        <mockito.version>5.24.0</mockito.version>
+        <awaitility.version>4.3.0</awaitility.version>
+        <commons-io.version>2.22.0</commons-io.version>
+        <!-- JaCoCo argLine placeholder — Surefire picks this up automatically.
+             -XX:+EnableDynamicAgentLoading silences ByteBuddy/Mockito warnings on JDK 21+.
+             -Xshare:off silences "Sharing is only supported for boot loader classes"
+             caused by JaCoCo appending to the bootstrap classpath. -->
+        <argLine>-XX:+EnableDynamicAgentLoading -Xshare:off</argLine>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- commons-io override: fixes CVE-2024-47554 (Uncontrolled Resource
+                 Consumption in NIO utilities, fixed in 2.14.0). Apache Batik 1.19
+                 (via xmlgraphics-commons 2.9) still declares commons-io 2.11.0,
+                 so an explicit override is required. -->
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+            <!-- Force jaxb-core and txw2 to the same version as jaxb-runtime.
+                 Spring Boot 4.x BOM already aligns jaxb-core/txw2/jaxb-runtime on
+                 glassfish-jaxb.version (4.0.9), so no explicit override is needed.
+                 jaxb-runtime 4.0.9 requires jaxb-core >= 4.0.7
+                 (XmlFactory.createTransformerFactory(boolean,boolean) was added there);
+                 a classpath mismatch would cause NoSuchMethodError at runtime. -->
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>${mockito.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <finalName>kendo-tournament</finalName>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
+                    <configuration>
+                        <argLine>@{argLine}</argLine>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>${maven-dependency-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                    <!-- Materializes all dependency jars under target/dependency so that
+                         the SonarQube CLI scanner (which does not resolve the Maven
+                         classpath by itself) can find them via sonar.java.libraries. -->
+                    <execution>
+                        <id>copy-dependencies-for-sonar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/dependency</outputDirectory>
+                            <overWriteReleases>false</overWriteReleases>
+                            <overWriteSnapshots>false</overWriteSnapshots>
+                            <overWriteIfNewer>true</overWriteIfNewer>
+                            <includeScope>test</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <release>${java.version}</release>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-release-plugin</artifactId>
+                <version>${maven-release-plugin.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.maven.scm</groupId>
+                        <artifactId>maven-scm-provider-gitexe</artifactId>
+                        <version>${maven-scm-provider-gitexe.version}</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <checkModificationExcludes>
+                        <checkModificationExclude>pom.xml</checkModificationExclude>
+                    </checkModificationExcludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>${checkstyle.version}</version>
+                <dependencies>
+                    <!-- Override the bundled Checkstyle engine with a newer version that
+                         understands Java 21+ unnamed variables/patterns ("_") in naming checks. -->
+                    <dependency>
+                        <groupId>com.puppycrawl.tools</groupId>
+                        <artifactId>checkstyle</artifactId>
+                        <version>${checkstyle.core.version}</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <configLocation>${main.basedir}/checkstyle.xml</configLocation>
+                    <suppressionsLocation>${main.basedir}/checkstyle-suppressions.xml</suppressionsLocation>
+                    <consoleOutput>true</consoleOutput>
+                    <failsOnError>true</failsOnError>
+                    <linkXRef>false</linkXRef>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>validate</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>${spotbugs.version}</version>
+                <configuration>
+                    <!-- Enables analysis which takes more memory but finds more bugs.
+                        If you run out of memory, changes the value of the effort element to 'Low'. -->
+                    <effort>Max</effort>
+                    <!-- Build fail if problems are found -->
+                    <failOnError>true</failOnError>
+                    <!-- Reports all bugs (values are max, medium and max) -->
+                    <threshold>High</threshold>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>compile</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <version>${license-maven-plugin.version}</version>
+                <configuration>
+                    <organizationName>SoftwareMagico</organizationName>
+                    <inceptionYear>2021</inceptionYear>
+                    <licenseName>agpl_v3</licenseName>
+                    <trimHeaderLine>true</trimHeaderLine>
+                    <excludes>
+                        <exclude>**/*.properties</exclude>
+                        <exclude>**/*.xml</exclude>
+                    </excludes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>first</id>
+                        <goals>
+                            <goal>update-file-header</goal>
+                        </goals>
+                        <phase>package</phase>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${maven-javadoc-plugin.version}</version>
+                <configuration>
+                    <!-- Keep doclint checks for broken references, invalid HTML and malformed
+                         tags (e.g. missing @param/@return descriptions, empty tags), but do not
+                         warn about the mere absence of a javadoc comment on public members:
+                         requiring a doc comment on every getter/setter/constructor of this
+                         codebase would add noise without real documentation value. -->
+                    <doclint>all,-missing</doclint>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>${maven-sources.version}</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>${pitest-maven.version}</version>
+                <configuration>
+                    <threads>4</threads>
+                    <timeoutFactor>3.0</timeoutFactor>
+                    <timeoutConstant>60000</timeoutConstant>
+                    <outputFormats>
+                        <outputFormat>XML</outputFormat>
+                        <outputFormat>HTML</outputFormat>
+                        <outputFormat>CSV</outputFormat>
+                    </outputFormats>
+                    <exportLineCoverage>true</exportLineCoverage>
+                    <failWhenNoMutations>false</failWhenNoMutations>
+                    <timestampedReports>false</timestampedReports>
+                    <targetClasses>
+                        <param>com.softwaremagico.kt.*</param>
+                    </targetClasses>
+                    <excludedClasses>
+                        <param>**.*DTO</param>
+                        <param>**.*DTO$*</param>
+                        <param>**.*dto</param>
+                        <param>**.*Dto</param>
+                        <param>**.dto.*</param>
+                        <param>**.config.*Configuration</param>
+                        <param>**.*JSON</param>
+                        <param>**.*Json</param>
+                        <param>**.*Api</param>
+                    </excludedClasses>
+                    <verbose>false</verbose>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <!-- Prepara el agente JaCoCo antes de los tests -->
+                    <execution>
+                        <id>jacoco-prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <!-- Genera el reporte HTML/XML/CSV por módulo después de los tests -->
+                    <execution>
+                        <id>jacoco-report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- GPG Signature on release -->
+        <profile>
+            <id>release-sign-artifacts</id>
+            <activation>
+                <property>
+                    <name>!deploySnapshot</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>${maven-gpg-plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <!-- mvn deploy -DskipTests -DdeploySnapshot=true -->
+            <!-- Needs github auth token -->
+            <id>snap-repository</id>
+            <activation>
+                <property>
+                    <name>deploySnapshot</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <properties>
+            </properties>
+            <distributionManagement>
+                <repository>
+                    <id>github</id>
+                    <url>https://maven.pkg.github.com/softwaremagico/KendoTournamentManager</url>
+                </repository>
+                <snapshotRepository>
+                    <id>github</id>
+                    <url>https://maven.pkg.github.com/softwaremagico/KendoTournamentManager</url>
+                </snapshotRepository>
+            </distributionManagement>
+        </profile>
+
+        <profile>
+            <id>prod-repository</id>
+            <activation>
+                <property>
+                    <name>deployCentral</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <properties>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>${maven-deploy.version}</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <autoPublish>true</autoPublish>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+            <distributionManagement>
+                <repository>
+                    <id>central</id>
+                    <name>Maven Central</name>
+                    <url>https://repo.maven.apache.org/maven2</url>
+                </repository>
+            </distributionManagement>
+        </profile>
+    </profiles>
+
+</project>

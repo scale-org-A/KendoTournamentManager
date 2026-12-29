@@ -1,0 +1,12 @@
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  padding-top: 1em;
+}
+
+.content {
+  box-sizing: border-box;
+  min-width: 0;
+  width: min(650px, calc(100vw - 4rem));
+}

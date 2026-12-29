@@ -1,0 +1,162 @@
+.fight {
+  border: 3px solid var(--component-color);
+  padding: 5px;
+  width: 100%;
+  display: table;
+  min-width: 600px;
+}
+
+.duel {
+  display: flex;
+  vertical-align: middle;
+}
+
+.duel.substitute {
+  display: none;
+  background-color: var(--duel-substitute-color) !important;
+  opacity: 100%;
+}
+
+.duel.substitute.reordering {
+  display: flex;
+}
+
+
+.team-name {
+  font-weight: bold;
+  font-size: 130%;
+  width: 100px;
+  align-content: center;
+}
+
+.left-team {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  border-style: solid;
+  text-transform: uppercase;
+  border-width: 2px;
+  border-color: var(--fight-ribbon-border-color);
+  line-height: 25px;
+  max-width: 56px;
+  overflow: clip;
+  background: var(--fight-ribbon-border-color);
+}
+
+.right-team {
+  writing-mode: vertical-rl;
+  text-align: center;
+  border-style: solid;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+  text-transform: uppercase;
+  border-width: 2px 2px 2px 0;
+  border-color: var(--fight-ribbon-border-color);
+  line-height: 25px;
+  max-width: 56px;
+  overflow: clip;
+  background: var(--fight-ribbon-border-color);
+}
+
+.red-ribbon {
+  color: var(--red-team-color);
+
+  ::ng-deep svg {
+    color: var(--red-team-color) !important;
+  }
+}
+
+.white-ribbon {
+  color: var(--white-team-color);
+
+  ::ng-deep svg {
+    color: var(--white-team-color) !important;
+  }
+}
+
+.ribbon-icon {
+  background: var(--fight-ribbon-border-color);
+  transform: rotate(0deg);
+  padding-right: 0;
+  padding-left: 0;
+
+  .mat-icon {
+    margin-left: -10px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.fight-container {
+  display: flex;
+  padding-bottom: 1vh;
+  padding-top: 1vh;
+}
+
+.fight-container.ribbon:has(.duel.over) {
+  opacity: 40%;
+}
+
+.fight:has(.duel.duelSelected) {
+  background: var(--floating-background);
+  opacity: 100%;
+}
+
+.duel.onlyShow {
+  opacity: 100% !important;
+}
+
+.duel.over {
+  color: grey;
+}
+
+.duel.over.substitute {
+  opacity: 100%;
+}
+
+.duel.teamDuel {
+  opacity: 100%;
+}
+
+.duel.duelSelected.over {
+  color: grey;
+}
+
+.duel.duelSelected {
+  background: var(--duel-selected-color) !important;
+  opacity: 100%;
+  font-weight: bold;
+}
+
+.duel.duelSelected.substitute {
+  background: var(--duel-substitute-color) !important;
+  opacity: 100%;
+  font-weight: bold;
+}
+
+//Selected fight always shows all duels with an highlighted background.
+.duel:has(user-score .fightSelected) {
+  background-color: var(--active-fight-color);
+}
+
+//For participant fights.
+.duel:has(user-name .highlighted) {
+  background: var(--floating-background) !important;
+  opacity: 100%;
+}
+
+.duel:has(user-score .highlightParticipant) {
+  background: var(--active-fight-color);
+  color: grey;
+}
+
+.duel:has(user-score .showAvatar) {
+  opacity: 100%;
+}
+
+/* Let the scoreboard shrink on 10" tablets in portrait. The score and fault
+ * cells keep their size, only the participant name wraps. */
+@media screen and (max-width: 900px) {
+  .fight {
+    min-width: 0;
+  }
+}

@@ -1,0 +1,7 @@
+<div class="draw-score">
+  <!-- We set as args, the fields that when changes values, must trigger the pipe -->
+  @if ((duel | draw : duel.finished : duel.competitor1Score.length : duel.competitor2Score.length)) {
+    <span
+    class="draw-value">X</span>
+  }
+</div>

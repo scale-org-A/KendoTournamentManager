@@ -1,0 +1,7 @@
+@if (sessionService.isLoggedIn && !hideMenu && !isRegistrationRoute) {
+  <navbar></navbar>
+}
+<app-snackbar></app-snackbar>
+<app-websocket-status></app-websocket-status>
+<biit-cookies-consent></biit-cookies-consent>
+<router-outlet id="router-outlet"></router-outlet>

@@ -1,0 +1,148 @@
+<ng-container *transloco="let t">
+  <biit-popup id="registration-popup" class="registration-popup" no-header>
+    @if (loading) {
+      <output class="registration-card">{{ t('progress') }}</output>
+    }
+
+    @if (!loading && !registered && configuration) {
+      <div class="registration-card">
+        <h1>{{ t('registrationForTournament', {tournament: configuration.tournamentName}) }}</h1>
+
+        @if (errorMessage) {
+          <p class="registration-error" role="alert">{{ t(errorMessage) }}</p>
+        }
+
+        <form (ngSubmit)="submit()" novalidate>
+          @if (validationErrors.length) {
+            <div class="registration-error" role="alert">
+              <p>{{ t('registrationInvalidFields') }}</p>
+              <ul>@for (error of validationErrors; track $index) { <li>{{ error }}</li> }</ul>
+            </div>
+          }
+          <fieldset class="registration-fieldset">
+            <legend>{{ t('registrationParticipantData') }}</legend>
+            <biit-input-text id="registration-id-card" [(ngModel)]="request.idCard"
+              (focusout)="lookupParticipant()"
+              [ngModelOptions]="{standalone: true}"
+              [placeholder]="t('idCard')" [required]="true"></biit-input-text>
+            <biit-input-text id="registration-name" [(ngModel)]="request.name"
+              [ngModelOptions]="{standalone: true}"
+              [placeholder]="t('name')" [required]="true"></biit-input-text>
+            <biit-input-text id="registration-lastname" [(ngModel)]="request.lastname"
+              [ngModelOptions]="{standalone: true}"
+              [placeholder]="t('lastname')" [required]="true"></biit-input-text>
+            <biit-input-text id="registration-email" [(ngModel)]="request.email"
+              [ngModelOptions]="{standalone: true}" [type]="Type.EMAIL"
+              [placeholder]="t('registrationEmail')" [description]="t('registrationContactOptional')"></biit-input-text>
+            <biit-input-text id="registration-phone" [(ngModel)]="request.phone"
+              [ngModelOptions]="{standalone: true}"
+              [placeholder]="t('registrationPhone')" [description]="t('registrationContactOptional')"></biit-input-text>
+          </fieldset>
+
+          <fieldset class="registration-fieldset">
+            <legend>{{ t('club') }}</legend>
+            <div class="registration-radio-list">
+              <biit-radio-button id="registration-existing-club" name="clubMode"
+                [(ngModel)]="clubMode" [ngModelOptions]="{standalone: true}" value="existing">
+                {{ t('registrationExistingClub') }}
+              </biit-radio-button>
+              <biit-radio-button id="registration-new-club" name="clubMode"
+                [(ngModel)]="clubMode" [ngModelOptions]="{standalone: true}" value="new">
+                {{ t('registrationNewClub') }}
+              </biit-radio-button>
+            </div>
+            @if (clubMode === 'existing') {
+              <biit-dropdown id="registration-club"
+                [ngModel]="(selectedClubId?.toString() ?? '') | dropdownInterface: clubOptions"
+                (ngModelChange)="onClubChange($event.value)"
+                [ngModelOptions]="{standalone: true}"
+                [data]="clubOptions" [label]="'label'" [value]="'value'"
+                [title]="t('registrationSelectClub')"></biit-dropdown>
+            } @else {
+              <biit-input-text id="registration-new-club-name" [(ngModel)]="request.newClubName"
+                [ngModelOptions]="{standalone: true}"
+                [placeholder]="t('registrationNewClubName')" [required]="true"></biit-input-text>
+              <biit-input-text id="registration-new-club-city" [(ngModel)]="request.newClubCity"
+                [ngModelOptions]="{standalone: true}"
+                [placeholder]="t('city')" [required]="true"></biit-input-text>
+              <biit-input-text id="registration-new-club-country" [(ngModel)]="request.newClubCountry"
+                [ngModelOptions]="{standalone: true}"
+                [placeholder]="t('country')" [required]="true"></biit-input-text>
+            }
+          </fieldset>
+
+          <fieldset class="registration-fieldset">
+            <legend>{{ t('registrationRoles') }}</legend>
+            <biit-dropdown id="registration-role"
+              [ngModel]="(selectedRole ?? '') | dropdownInterface: roleOptions"
+              (ngModelChange)="onRoleChange($event.value)"
+              [ngModelOptions]="{standalone: true}"
+              [data]="roleOptions" [label]="'label'" [value]="'value'"></biit-dropdown>
+          </fieldset>
+
+          @if (isTeamSelectionVisible()) {
+            <fieldset class="registration-fieldset">
+              <legend>{{ t('registrationTeamPreference') }}</legend>
+              <div class="registration-radio-list">
+                  <biit-radio-button id="registration-existing-team" name="teamMode"
+                    [(ngModel)]="teamMode" (ngModelChange)="onTeamModeChange()" [ngModelOptions]="{standalone: true}" value="existing">
+                    {{ t('registrationExistingTeam') }}
+                  </biit-radio-button>
+                <biit-radio-button id="registration-new-team" name="teamMode"
+                  [(ngModel)]="teamMode" (ngModelChange)="onTeamModeChange()" [ngModelOptions]="{standalone: true}" value="new">
+                  {{ t('registrationCreateTeam') }}
+                </biit-radio-button>
+              </div>
+              @if (teamMode === 'existing') {
+                <biit-dropdown id="registration-team"
+                  [ngModel]="(request.teamPreference ?? '') | dropdownInterface: teamOptions"
+                  (ngModelChange)="request.teamPreference = $event.value || undefined"
+                  [ngModelOptions]="{standalone: true}"
+                  [data]="teamOptions" [label]="'label'" [value]="'value'" [descriptionLabel]="'description'" [disabledField]="'disabled'"
+                  [title]="t('registrationSelectTeam')"></biit-dropdown>
+              } @else {
+                <biit-input-text id="registration-team-preference" [(ngModel)]="request.teamPreference"
+                  [ngModelOptions]="{standalone: true}"
+                  [placeholder]="t('registrationNewTeam')"
+                  [description]="t('registrationTeamPreferenceHint', {teamSize: configuration.teamSize})"></biit-input-text>
+                @if (isTeamNameTaken()) {
+                  <p class="registration-error" role="alert">{{ t('registrationTeamNameExists') }}</p>
+                }
+              }
+              <p>{{ t('registrationTeamOptionalHint') }}</p>
+            </fieldset>
+          }
+
+          <div class="registration-actions">
+            <button biit-button id="registration-submit" type="submit" primary
+              [disabled]="submitting">{{ t('registrationSubmit') }}</button>
+          </div>
+        </form>
+      </div>
+    }
+
+    @if (!loading && !configuration && !registered) {
+      <div class="registration-card registration-error" role="alert">
+        {{ t(errorMessage ?? 'registrationError') }}
+      </div>
+    }
+
+    @if (registered) {
+      <output class="registration-card registration-success">
+        <h1>{{ t('registrationSuccessTitle') }}</h1>
+        @if (registered.teamName) {
+          <p>{{ t('registrationSuccessWithTeam', {
+            name: registered.name, tournament: configuration?.tournamentName ?? '', team: registered.teamName
+          }) }}</p>
+        } @else {
+          <p>{{ t('registrationSuccess', {
+            name: registered.name, tournament: configuration?.tournamentName ?? ''
+          }) }}</p>
+        }
+        @if (registered.pendingReview) {
+          <p>{{ t('registrationPendingReview') }}</p>
+        }
+      </output>
+    }
+  </biit-popup>
+</ng-container>

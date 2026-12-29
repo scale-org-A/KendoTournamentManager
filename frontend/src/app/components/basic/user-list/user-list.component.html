@@ -1,0 +1,12 @@
+<filter (filterChanged)="filter($event)" (reset)="filter('')"></filter>
+@if (userListData.filteredParticipants) {
+  <div class="user-list">
+    @for (user of userListData.filteredParticipants; track user) {
+      <user-card [dragDisabled]="user.locked" (clickEvent)="userSelected.emit($event)"
+        [showAvatar]="showAvatars"
+        [showClub]="!showClubTooltip"
+        [attr.title]="showClubTooltip ? (user.club?.name || null) : null"
+      [user]="user"></user-card>
+    }
+  </div>
+}

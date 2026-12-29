@@ -1,0 +1,225 @@
+@use "theme-colors";
+
+$background: var(--body-background-color);
+$space: 0.7rem;
+/* You can add global styles to this file, and also import other style files */
+
+html, body {
+  height: 100%;
+  font-size: 16px;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: Montserrat, sans-serif;
+  background-color: $background;
+}
+
+/* Let each surface show through the scrollbar track in dark mode. */
+.dark-mode,
+.dark-mode * {
+  scrollbar-color: var(--component-color) transparent;
+}
+
+.dark-mode *:hover,
+.dark-mode *:active {
+  scrollbar-color: var(--scrollbar-color) transparent;
+}
+
+.dark-mode::-webkit-scrollbar-track,
+.dark-mode *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+app-root > router-outlet + * {
+  display: block;
+  width: 100%;
+  height: calc(100% - 2.5rem);
+}
+
+biit-snackbar {
+  z-index: 1000;
+  position: absolute;
+}
+
+.horizontal {
+  display: flex;
+  flex-direction: row;
+}
+
+.vertical {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+.buttons-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  margin-top: 1rem;
+  gap: $space;
+}
+
+//Toggle component descriptions overflow on popups.
+.toggle-description {
+  width: 65vh;
+}
+
+.gap {
+  gap: $space;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .horizontal {
+    flex-direction: column;
+  }
+
+  .table-view {
+    padding: unset !important;
+    margin: 2rem 0.5rem !important;
+    box-sizing: unset !important;
+    border: unset !important;
+  }
+
+  .tab-row {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .tab-row-single {
+    width: unset !important;
+  }
+
+  .form-bottom {
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+
+//Icons default color
+svg {
+  color: var(--icon-color);
+}
+
+// The search SVG relies on an inline fill rule, which is blocked by our CSP.
+biit-table #search-field biit-icon path,
+biit-datatable #search biit-icon path {
+  fill-rule: evenodd;
+}
+
+/* Preserve a visible keyboard focus indicator for themed text inputs. */
+.dark-mode biit-input-text .input-object:focus-visible {
+  outline: 2px solid var(--text-highlighted);
+  outline-offset: 2px;
+}
+
+.dark-mode biit-tab-group .tab-selector:not(.active):not(.error) {
+  color: var(--tab-inactive-color);
+}
+
+.dark-mode biit-tab-group .tab-selector:not(.active):not(.error):hover {
+  color: var(--tab-inactive-color);
+  border-bottom-color: var(--tab-inactive-color);
+}
+
+//Size of buttons in table
+button > .mat-icon {
+  height: 16px !important;
+  width: 16px !important;
+}
+
+.mdc-button {
+  min-width: 34px !important;
+}
+
+.mat-divider {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+  color: var(--component-color);
+}
+
+button .warning {
+  color: var(--warning-color);
+}
+
+.logo {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(35%) saturate(3300%) hue-rotate(204deg) brightness(88%) contrast(113%);
+}
+
+.dark-mode .logo {
+  filter: brightness(0) invert(1);
+}
+
+//Custom table buttons has a right margin
+.table-view .mat-mdc-button > .mat-icon, biit-action-button button, .upper-menu button > .mat-icon {
+  margin-right: 0 !important;
+}
+
+//Custom table buttons mimic biit-buttons styles
+.table-view button, biit-action-button button {
+  &:hover, &:focus-visible, &:has(.checked) {
+    background-color: var(--main-background);
+  }
+
+  &:active {
+    path {
+      fill: var(--main-color) !important;
+    }
+  }
+}
+
+
+/* Allow new lines on tooltips with this class */
+.tooltip-with-lines {
+  white-space: pre-line;
+}
+
+/* Tootip style */
+.mdc-tooltip__surface.mdc-tooltip__surface-animation {
+  background-color: var(--secondary-color);
+  color: var(--secondary-text-color);
+}
+
+/* datatable */
+/* Keep column selectors above the table headers, rows and footer. */
+biit-table .canvas > .header,
+biit-datatable .table-canvas > .top {
+  position: relative;
+  z-index: 2;
+}
+
+.datatable-body-row.locked-row {
+  color: var(--disabled-primary-color);
+}
+
+
+datatable-body-row.locked-row:hover {
+  .datatable-body-cell-label {
+    color: var(--table-text-hover-locked-color) !important;
+  }
+}
+// The dropdown's wrapper uses an inline style attribute blocked by the CSP.
+biit-dropdown > div:has(> .dropdown-list) {
+  position: relative;
+  height: 0;
+  width: 100%;
+}

@@ -1,0 +1,69 @@
+{
+  "name": "frontend",
+  "version": "3.8.1",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "npm run prepare:translations && ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng run frontend:test-vitest",
+    "test:browser": "ng run frontend:test-vitest --browsers=chromiumHeadless --watch=false",
+    "test:coverage": "ng run frontend:test-vitest --coverage && node scripts/check-coverage-thresholds.mjs",
+    "test:ci": "npm run test:translations && ng run frontend:test-vitest --browsers=chromiumHeadless --watch=false --coverage && node scripts/check-coverage-thresholds.mjs",
+    "test:vitest": "ng run frontend:test-vitest",
+    "test:translations": "node scripts/check-translations.mjs",
+    "check:i18n": "node scripts/check-i18n.js",
+    "prepare:translations": "npm run clean:translations && mkdir -p src/assets/i18n/wizardry-theme && cp -R ./node_modules/@biit-solutions/wizardry-theme/assets/i18n/. src/assets/i18n/wizardry-theme/",
+    "clean:translations": "rm -rf src/assets/i18n/wizardry-theme/"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "22.2.6",
+    "@angular/cdk": "22.2.7",
+    "@angular/common": "22.2.6",
+    "@angular/compiler": "22.2.6",
+    "@angular/core": "22.2.6",
+    "@angular/forms": "22.2.6",
+    "@angular/material": "22.2.7",
+    "@angular/platform-browser": "22.2.6",
+    "@angular/platform-browser-dynamic": "22.2.6",
+    "@angular/router": "22.2.6",
+    "@biit-solutions/biit-icons-collection": "1.2.1",
+    "@biit-solutions/wizardry-theme": "^1.27.8",
+    "@jsverse/transloco": "^8.4.0",
+    "@jsverse/transloco-locale": "^8.4.0",
+    "@stomp/rx-stomp": "^2.0.0",
+    "canvg": "^4.0.3",
+    "dom-to-image": "^2.6.0",
+    "jspdf": "^4.2.1",
+    "ngx-cookie-service": "22.0.0",
+    "ngx-webcam": "^0.4.1",
+    "rxjs": "7.8.2",
+    "sass": "1.108.2",
+    "tslib": "2.9.1",
+    "zone.js": "0.16.3"
+  },
+  "overrides": {
+    "uuid": "^11.1.0",
+    "@angular-devkit/build-angular": {
+      "http-proxy-middleware": "4.2.2",
+      "terser": "5.51.4"
+    }
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "22.3.2",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.2.6",
+    "@babel/core": "8.0.5",
+    "@types/dom-to-image": "^2.6.7",
+    "@types/node": "^22.20.5",
+    "@vitest/browser-playwright": "4.1.12",
+    "@vitest/coverage-v8": "4.1.12",
+    "chokidar": "6.0.0",
+    "jsdom": "27.3.0",
+    "playwright": "1.58.2",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  }
+}

@@ -1,0 +1,22 @@
+.form-container {
+  width: 100%;
+}
+
+.csv-button {
+  width: 2.125em;
+  min-width: 2.125em;
+  height: 2.125em;
+  padding: 0;
+  justify-content: center;
+
+  .mat-icon {
+    margin: 0;
+  }
+}
+
+
+@media screen and (max-width: 800px) {
+  .floating-menu {
+    display: none;
+  }
+}

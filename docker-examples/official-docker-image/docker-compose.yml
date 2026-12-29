@@ -1,0 +1,161 @@
+
+volumes:
+  kendo-tournament-database:
+  ssl-certificates:
+  logs:
+  config:
+
+
+networks:
+  containers:
+    internal: true
+  external:
+    internal: false
+
+
+services:
+
+  kendo-tournament-rproxy:
+    image: "softwaremagico/kendo-tournament-manager-rproxy:latest"
+    container_name: "kendo-tournament-rproxy"
+    command:
+      - "--log.level=DEBUG"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=external"
+    restart: always
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - external
+      - containers
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "ssl-certificates:/letsencrypt"
+      - "logs:/var/log"
+      - "./traefik.yml:/traefik.yml"
+    labels:
+      - "traefik.enable=true"
+      - "--global.checknewversion=false"
+      - "--global.sendanonymoususage=false"
+      - "traefik.http.middlewares.limit.buffering.maxRequestBodyBytes=10000000"
+      - "traefik.http.routers.dashboard.rule=Host(`$machine_domain`) && (PathPrefix(`/api/`) || PathPrefix(`/dashboard/`))"
+      - "traefik.http.routers.dashboard.service=api@internal"
+      - "traefik.http.routers.dashboard.entrypoints=https"
+      - "traefik.http.routers.dashboard.tls.certresolver=https"
+      - "traefik.http.routers.dashboard.middlewares=auth"
+      # Generate a unique htpasswd hash and set TRAEFIK_BASIC_AUTH_USERS in .env.
+      # Never reuse a committed credential (e.g. htpasswd -nB admin).
+      - "traefik.http.middlewares.auth.basicauth.users=${TRAEFIK_BASIC_AUTH_USERS:?Set TRAEFIK_BASIC_AUTH_USERS in .env to an htpasswd hash}"
+      # profiles:
+      #      - donotstart
+
+
+  kendo-tournament-frontend:
+    image: "softwaremagico/kendo-tournament-manager-frontend:latest"
+    restart: always
+    networks:
+      - containers
+    volumes:
+      - /dev/urandom:/dev/random
+      - "./config.js:/www/config/config.js"
+    container_name: kendo-tournament-frontend
+    hostname: kendo-tournament-frontend
+    working_dir: /www
+    environment:
+      - NODE_PATH=/usr/local/lib/node_modules/
+    labels:
+      - "traefik.enable=true"
+      - "traefik.backend=kendo-tournament-frontend"
+      - "traefik.http.routers.kendo-tournament-frontend.entrypoints=https"
+      - "traefik.http.routers.kendo-tournament-frontend.tls.certresolver=https"
+      - "traefik.http.routers.kendo-tournament-frontend.rule=Host(`${machine_domain}`) && PathPrefix(`/`)"
+      - "traefik.docker.network=containers"
+      - "traefik.http.services.kendo-tournament-frontend.loadbalancer.server.port=4200"
+    depends_on:
+      - "kendo-tournament-backend"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://localhost:4200/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+
+  kendo-tournament-backend:
+    image: "softwaremagico/kendo-tournament-manager-backend:latest"
+    restart: always
+    networks:
+      - containers
+    volumes:
+      - /dev/urandom:/dev/random
+      - ./application.properties:/opt/kendo-tournament-backend/application.properties
+    container_name: kendo-tournament-backend
+    hostname: kendo-tournament-backend
+    working_dir: /opt/kendo-tournament-backend/
+    depends_on:
+      - "kendo-tournament-database"
+    environment:
+      - EXTERNAL_CONFIG_FILE=/opt/kendo-tournament-backend/application.properties
+      - BOOTSTRAP_SUPER_ADMIN_USERNAME=${BOOTSTRAP_SUPER_ADMIN_USERNAME:-}
+      - BOOTSTRAP_SUPER_ADMIN_PASSWORD=${BOOTSTRAP_SUPER_ADMIN_PASSWORD:-}
+      - DATABASE_USER=${database_user}
+      - HEALTH_DISK_PATH=${HEALTH_DISK_PATH:-/opt/kendo-tournament-backend}
+      - HEALTH_DISK_USAGE_THRESHOLD=${HEALTH_DISK_USAGE_THRESHOLD:-90}
+      - DATABASE_PASSWORD=${database_password:?Set database_password in .env}
+      - SPRING_KENDO_DATASOURCE_PASSWORD=${database_password:?Set database_password in .env}
+      - DATABASE_ENCRYPTION_KEY=${database_encryption_key?Set database_encryption_key in .env (empty disables encryption)}
+      - JWT_SECRET=${jwt_secret:?Set jwt_secret in .env}
+      - JWT_REGISTRATION_EXPIRATION=${JWT_REGISTRATION_EXPIRATION:-2592000000}
+      # Same origin as the URLs in config.js (https, no port) and WebSocket origin.
+      - SERVER_CORS_DOMAINS=${SERVER_CORS_DOMAINS:-https://${machine_domain}}
+      - SERVER_FORWARD_HEADERS_STRATEGY=${SERVER_FORWARD_HEADERS_STRATEGY:-none}
+      - SECURITY_TRUSTED_PROXY_HOST=kendo-tournament-rproxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.backend=kendo-tournament-backend"
+      - "traefik.http.routers.kendo-tournament-backend.entrypoints=https"
+      - "traefik.http.routers.kendo-tournament-backend.tls.certresolver=https"
+      - "traefik.http.routers.kendo-tournament-backend.rule=Host(`${machine_domain}`) && PathPrefix(`/kendo-tournament-backend`)"
+
+      - "traefik.http.routers.kendo-tournament-backend-api.rule=Host(`${machine_domain}`) && (PathPrefix(`/kendo-tournament-backend/swagger{any:.*}`) || PathPrefix(`/kendo-tournament-backend/v3/api-{any:.*}`))"
+      - "traefik.http.routers.kendo-tournament-backend-api.entrypoints=https"
+      - "traefik.http.routers.kendo-tournament-backend-api.tls.certresolver=https"
+      # Protect swagger with basic auth
+      - "traefik.http.routers.kendo-tournament-backend-api.middlewares=auth"
+      # Generate a unique htpasswd hash and set TRAEFIK_BASIC_AUTH_USERS in .env.
+      # Never reuse a committed credential (e.g. htpasswd -nB admin).
+      - "traefik.http.middlewares.auth.basicauth.users=${TRAEFIK_BASIC_AUTH_USERS:?Set TRAEFIK_BASIC_AUTH_USERS in .env to an htpasswd hash}"
+      - "traefik.docker.network=containers"
+      - "traefik.http.services.kendo-tournament-backend.loadbalancer.server.port=8080"
+    # This endpoint checks database and disk on v3.8.1+; v3.8.0 checks HTTP only.
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://localhost:8080/kendo-tournament-backend/info/health-check"]
+      interval: 30s
+      timeout: 30s
+      retries: 5
+      start_period: 90s
+
+
+  kendo-tournament-database:
+    image: mysql:9.7.4
+    restart: always
+    networks:
+      - containers
+    volumes:
+      - kendo-tournament-database:/var/lib/mysql
+    container_name: kendo-tournament-database
+    hostname: kendo-tournament-database
+    environment:
+      - MYSQL_ROOT_PASSWORD=${database_password:?Set database_password in .env}
+      - MYSQL_DATABASE=${database_name}
+      - MYSQL_USER=${database_user}
+      - MYSQL_PASSWORD=${database_password:?Set database_password in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$${MYSQL_PASSWORD}\" mysql --protocol=tcp -h 127.0.0.1 -u \"$${MYSQL_USER}\" -D \"$${MYSQL_DATABASE}\" -e 'SELECT 1' > /dev/null"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s

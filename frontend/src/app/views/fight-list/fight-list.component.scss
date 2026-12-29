@@ -1,0 +1,318 @@
+$fight-border-color: var(--fight-border-color);
+
+.fights-container {
+  flex: 1 1 auto;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding-left: 20px;
+  margin-top: -25px;
+  margin-right: 15px;
+  min-width: 800px;
+}
+
+.fights-container.project-mode {
+  height: 98vh;
+  max-height: 100%;
+  overflow: scroll;
+}
+
+.fights-container.project-mode.with-banner {
+  height: 83vh;
+}
+
+/* Compact layout in projector mode to avoid large vertical gaps. */
+.fights-container.project-mode .fight-list {
+  height: auto;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.fights-container.project-mode h2.level-name {
+  padding-top: 45px;
+  margin: 6px 0;
+}
+
+.fights-container.project-mode .group-name {
+  margin: 6px 0 8px 20px;
+}
+
+.fights-container.project-mode .fights-of-group {
+  margin: 4px 5px 10px;
+}
+
+.projector-empty-state {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.projector-empty-state-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: var(--active-fight-color);
+}
+
+.projector-empty-state h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.projector-empty-state p {
+  margin: 0;
+  font-size: 20px;
+  opacity: 0.85;
+}
+
+
+
+.upper-menu {
+  padding-left: 30px;
+  margin: 10px;
+  display: flex;
+  gap: 1em;
+  height: 50px;
+  background-color: var(--body-background-color);
+}
+
+.upper-menu button {
+  width: 60px;
+  margin-top:7px
+}
+
+.upper-menu button:disabled {
+  opacity: 50%;
+}
+
+.upper-menu button:disabled .mat-icon.kendo-icon.mat-icon-no-color {
+  fill: var(--disabled-primary-color);
+}
+
+::ng-deep .upper-menu button .mat-icon.kendo-icon.mat-icon-no-color {
+  margin-left: -17px;
+}
+
+.statistics {
+  padding-top: 20px;
+}
+
+.fight-list {
+  width: 99%;
+  height: auto;
+}
+
+.unties-list {
+  width: 100%;
+}
+
+.fights-layout {
+  min-width: 600px;
+  display: flex;
+  flex-flow: column;
+  gap: 1em;
+}
+
+.fights-of-group {
+  border: $fight-border-color 3px solid;
+  padding: 5px;
+  margin: 5px 5px 20px;
+  background-color: var(--popup-background);
+  transition: border-color 160ms ease-in-out, box-shadow 160ms ease-in-out, background-color 160ms ease-in-out;
+}
+
+.fights-of-group.group-pending {
+  border-color: var(--active-fight-color);
+  background-color: var(--fight-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.fights-of-group.group-finished {
+  border-color: var(--active-fight-color);
+  background-color: var(--fight-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.fights-of-group.group-selected {
+  border-color: var(--component-color);
+  border-style: solid;
+  border-width: 3px;
+  background-color: var(--floating-background);
+  box-shadow: none;
+}
+
+.group-name {
+  text-align: left;
+  margin-left: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.group-name-hidden {
+  visibility: hidden;
+  height: 0;
+}
+
+.filter-shiaijo {
+  position: absolute;
+  top: 60px;
+  right: 360px;
+  font-size: 18px;
+  color: var(--primay-color);
+}
+
+.filter-fights {
+  position: absolute;
+  top: 50px;
+  right: 20px;
+  font-size: 18px;
+  z-index: 0;
+}
+
+.shiaijo-label {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.shiaijo-name {
+  display: inline-block;
+  font-weight: bold;
+  border: 1px solid var(--primay-color);
+  padding-left: 4px;
+  padding-right: 4px;
+  cursor: pointer;
+}
+
+h2.level-name {
+  justify-content: center;
+  display: flex;
+  font-size: 25px;
+  padding-top: 40px;
+  font-weight: bold;
+}
+
+.banner {
+  width: 100%;
+  height: 17vh;
+  position: relative;
+  bottom: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+
+@media screen and (max-width: 1550px) {
+  .expand-divider {
+    display: none !important;
+  }
+
+  .expand-button {
+    display: none !important;
+  }
+
+  .download-button {
+    display: none !important;
+  }
+
+  .download-divider {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 1450px) {
+  .filter-fights {
+    display: none !important;
+  }
+  .shiaijo-label {
+    display: none !important;
+  }
+  .shiaijo-name {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .whisper-button {
+    display: none !important;
+  }
+}
+
+
+@media screen and (max-width: 900px) {
+  .exchange-colors {
+    display: none !important;
+  }
+
+  .exchange-teams {
+    display: none !important;
+  }
+
+  .member-order {
+    display: none !important;
+  }
+
+  .order-divider {
+    display: none !important;
+  }
+
+  .competitors-classification {
+    display: none !important;
+  }
+
+  .actions-divider {
+    display: none !important;
+  }
+
+  .upper-menu {
+    gap: 0;
+  }
+}
+
+@media screen and (max-width: 950px) {
+  .timer-button {
+    display: none !important;
+  }
+
+  .timer-divider {
+    display: none !important;
+  }
+
+  .add-button {
+    display: none !important;
+  }
+
+  .delete-button {
+    display: none !important;
+  }
+}
+
+@media screen and (max-height: 850px) {
+  .fights-container {
+    height: 75vh;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .fights-container {
+    min-width: 0;
+  }
+
+  .upper-menu {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .upper-menu button {
+    width: 48px;
+    height: 44px;
+  }
+}
+
